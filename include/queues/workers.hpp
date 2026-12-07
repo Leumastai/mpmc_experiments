@@ -17,7 +17,8 @@ namespace queues {
             explicit Producer(QueueType& queue)
                 : m_queue(queue) {}
 
-                // push a single item into the queue
+            // push a single item into the queue
+            // do something with the items before pushing to buffer
             bool produce(ItemType item) { return m_queue.push(std::move(item));}
             
             //push a batch/container of item into the queue
@@ -25,6 +26,7 @@ namespace queues {
             size_t run(const Container& items) {
                 size_t count = 0;
                 for (const auto& item : items) {
+                    // do something with the items before pushing to buffer
                     if (!m_queue.push(item)) {break;}
                     ++count;
                 }
@@ -45,6 +47,7 @@ namespace queues {
                 : m_queue(queue) {}
 
             //pop single item from the queue
+            // process the telemetry
             bool consume(ItemType& item) { return m_queue.pop(item); }
 
             //drain the queue
@@ -54,6 +57,7 @@ namespace queues {
                 ItemType item;
                 while (m_queue.pop(item)) {
                     process_fn(item);
+                    // process the telemetry
                     ++count;
                 }
                 return count;

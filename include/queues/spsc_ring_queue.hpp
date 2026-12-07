@@ -17,11 +17,9 @@
 
 namespace queues {
 
-    constexpr size_t kCacheLineSize = 64;
-
     template<typename T, size_t Capacity>
     class SPSCRing {
-
+        static constexpr size_t kCacheLineSize = 64;
         static_assert(Capacity > 0 && ((Capacity & (Capacity - 1)) == 0), "Capacity must be > 0 and a power of 2");
         
         private:

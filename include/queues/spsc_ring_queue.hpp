@@ -46,7 +46,7 @@ namespace queues {
             SPSCRing(SPSCRing&&) = delete;
             SPSCRing& operator=(SPSCRing&&) = delete;
 
-            [[nodiscard]] const size_t capacity() noexcept { return Capacity;}
+            [[nodiscard]] static constexpr size_t capacity() noexcept { return Capacity;}
 
             // a non blockking push. return true if queued or false if buffer is full
             bool try_push(T item) {

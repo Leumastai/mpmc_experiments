@@ -27,7 +27,7 @@
 namespace benchmark {
     inline uint64_t current_time_ns() {
         using namespace std::chrono;
-        return static_cast<uint64_t>(duration_cast<nanoseconds>(steady_clock::now().time_since_epoch().count()));
+        return static_cast<uint64_t>(duration_cast<nanoseconds>(steady_clock::now().time_since_epoch()).count());
     }
 
     enum class WorkloadType {
@@ -103,7 +103,7 @@ namespace benchmark {
             static BenchmarkResult run(QueueType& queue, const BenchmarkConfig& cfg) {
                 BenchmarkResult result;
                 result.queue_name = cfg.queue_name;
-                result.workload  = std::to_string(cfg.workload);
+                result.workload  = to_string(cfg.workload);
                 result.num_consumers = cfg.num_consumers;
                 result.num_producers = cfg.num_producers;
                 result.total_items = cfg.total_items;

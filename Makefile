@@ -27,11 +27,12 @@ test-tsan:
 	@echo ">>> ALL THREADSANITIZER TESTS PASSED ZERO RACES <<<"
 
 run_benchmarks: benchmarks/run_benchmarks.cpp $(SRC_CORE)
-	$(CXX) $(CXXFLAGS) $(SRC_CORE) benchmarks/run_benchmarks.cpp -o run_benchmarks
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) $(SRC_CORE) benchmarks/run_benchmarks.cpp -o build/run_benchmarks
 
 bench: run_benchmarks
 	@mkdir -p results
-	./run_benchmarks
+	./build/run_benchmarks
 
 plot:
 	@python3 scripts/plot_results.py

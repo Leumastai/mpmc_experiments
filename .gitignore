@@ -1,0 +1,34 @@
+# Build artifacts
+build/
+build-*/
+bin/
+.rough/
+run_benchmarks
+test_*
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.dylib
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile.cmake
+compile_commands.json
+
+# IDE and Editor files
+.vscode/*
+!.vscode/c_cpp_properties.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Results and logs
+results/*.csv
+results/*.json
+results/*.png
+logs/*.out

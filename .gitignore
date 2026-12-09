@@ -4,7 +4,7 @@ build-*/
 bin/
 .rough/
 run_benchmarks
-test_*
+# test_*
 *.o
 *.obj
 *.a
@@ -28,7 +28,7 @@ compile_commands.json
 *~
 
 # Results and logs
-results/*.csv
-results/*.json
-results/*.png
-logs/*.out
+# results/*.csv
+# results/*.json
+# results/*.png
+# logs/*.out

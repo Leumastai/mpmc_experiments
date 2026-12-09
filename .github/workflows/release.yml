@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -34,12 +35,15 @@ jobs:
 
       - name: Package release archive
         run: |
-          tar -czvf mpmc_benchmarks-linux-x86_64.tar.gz run_benchmarks README.md REPORT.md
+          tar -cvf mpmc_benchmarks-linux-x86_64.tar -C build run_benchmarks
+          [ -f README.md ] && tar -rvf mpmc_benchmarks-linux-x86_64.tar README.md || true
+          [ -f REPORT.md ] && tar -rvf mpmc_benchmarks-linux-x86_64.tar REPORT.md || true
+          gzip -f mpmc_benchmarks-linux-x86_64.tar
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            run_benchmarks
+            build/run_benchmarks
             mpmc_benchmarks-linux-x86_64.tar.gz
           generate_release_notes: true
